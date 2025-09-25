@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة المعرفة - مكتبة الكتب الإلكترونية</title>
+    <style>
+        /* أنماط عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* رأس الصفحة */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a69bd);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid #e74c3c;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        nav ul li {
+            margin: 0 15px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* أقسام الصفحة */
+        section {
+            background: white;
+            margin: 25px 0;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a69bd;
+        }
+        
+        /* قسم واجهة الإدخال */
+        .input-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background: #4a69bd;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #2c3e50;
+        }
+        
+        /* قسم شرح المكتبة */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .about-text {
+            line-height: 1.8;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 17px;
+        }
+        
+        .library-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* قسم أنواع الكتب */
+        .book-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .book-type {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-top: 4px solid #4a69bd;
+            transition: transform 0.3s;
+        }
+        
+        .book-type:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .book-type h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .book-type p {
+            color: #555;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        
+        /* تصميم متجاوب */
+        @media (max-width: 768px) {
+            .input-form,
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- رأس الصفحة -->
+    <header>
+        <div class="container">
+            <h1>مكتبة المعرفة</h1>
+            <p>وجهتك الأولى لاكتشاف عالم الكتب والمعرفة</p>
+            <nav>
+                <ul>
+                    <li><a href="#input">إضافة كتب</a></li>
+                    <li><a href="#about">عن المكتبة</a></li>
+                    <li><a href="#types">أنواع الكتب</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- قسم إدخال الكتب -->
+        <section id="input">
+            <h2>إضافة كتاب جديد</h2>
+            <form class="input-form">
+                <div class="form-group">
+                    <label for="title">عنوان الكتاب</label>
+                    <input type="text" id="title" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="author">اسم المؤلف</label>
+                    <input type="text" id="author" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="type">نوع الكتاب</label>
+                    <select id="type" required>
+                        <option value="">اختر نوع الكتاب</option>
+                        <option value="novel">رواية</option>
+                        <option value="science">علمي</option>
+                        <option value="history">تاريخ</option>
+                        <option value="philosophy">فلسفة</option>
+                        <option value="children">أطفال</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="year">سنة النشر</label>
+                    <input type="number" id="year" min="1000" max="2023" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="description">وصف الكتاب</label>
+                    <textarea id="description" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cover">غلاف الكتاب (رابط الصورة)</label>
+                    <input type="url" id="cover">
+                </div>
+                
+                <button type="submit">إضافة الكتاب</button>
+            </form>
+        </section>
+
+        <!-- قسم عن المكتبة -->
+        <section id="about">
+            <h2>عن مكتبتنا</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>مكتبة المعرفة هي منصة إلكترونية تهدف إلى توفير مجموعة واسعة من الكتب العربية والعالمية بمختلف أنواعها وتخصصاتها. نحن نؤمن بقوة الكتب في تغيير حياة الأفراد والمجتمعات.</p>
+                    <p>تأسست مكتبتنا في عام 2023 بهدف نشر المعرفة والثقافة وتشجيع القراءة بين جميع فئات المجتمع. تحتوي مكتبتنا على أكثر من 10,000 كتاب في مختلف المجالات.</p>
+                    <p>نحن نقدم خدماتنا للقراء والباحثين والطلاب، ونسعى دائماً لتوسعة مجموعتنا من الكتب لتشمل أحدث الإصدارات وأهم الكتب الكلاسيكية.</p>
+                </div>
+                <div>
+                    <img src="https://placehold.co/600x400/2c3e50/ffffff?text=مكتبة+المعرفة" alt="صورة لمكتبة المعرفة" class="library-image">
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم أنواع الكتب -->
+        <section id="types">
+            <h2>أنواع الكتب في مكتبتنا</h2>
+            <div class="book-types">
+                <div class="book-type">
+                    <h3>الروايات والأدب</h3>
+                    <p>تشمل مجموعة واسعة من الروايات العربية والعالمية، من الكلاسيكيات إلى أحدث الإصدارات، بما في ذلك الروايات البوليسية والرومانسية والتاريخية.</p>
+                </div>
+                
+                <div class="book-type">
+                    <h3>الكتب العلمية</h3>
+                    <p>كتب في مختلف fields العلمية مثل الفيزياء، الكيمياء، الأحياء، الفلك، والعلوم الطبية، موجهة لمختلف المستويات من المبتدئين إلى المتخصصين.</p>
+                </div>
+                
+                <div class="book-type">
+                    <h3>الكتب التاريخية</h3>
+                    <p>كتب تغطي فترات تاريخية مختلفة، حضارات العالم، سير الشخصيات التاريخية، وتحليل الأحداث التي شكلت عالمنا اليوم.</p>
+                </div>
+                
+                <div class="book-type">
+                    <h3>الفلسفة والمنطق</h3>
+                    <p>كتب تبحث في الأسئلة الأساسية حول الوجود، المعرفة، القيم، العقل، واللغة، من الفلاسفة القدامى إلى المفكرين المعاصرين.</p>
+                </div>
+                
+                <div class="book-type">
+                    <h3>كتب الأطفال</h3>
+                    <p>مجموعة مختارة من القصص المصورة والكتب التعليمية المناسبة للأطفال بمختلف أعمارهم، لتنمية حب القراءة منذ الصغر.</p>
+                </div>
+                
+                <div class="book-type">
+                    <h3>التنمية البشرية</h3>
+                    <p>كتب تساعد على تطوير المهارات الشخصية والمهنية، تحسين الإنتاجية، تعزيز التفكير الإيجابي، وبناء عادات ناجحة.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="container">
+            <p>© 2023 مكتبة المعرفة. جميع الحقوق محفوظة.</p>
+            <p>تواصل معنا: info@al-maktaba.com | هاتف: 0123456789</p>
+        </div>
+    </footer>
+
+    <script>
+        // دالة لإضافة كتاب جديد
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value;
+            const author = document.getElementById('author').value;
+            const type = document.getElementById('type').value;
+            
+            alert(`تم إضافة الكتاب بنجاح!\nالعنوان: ${title}\nالمؤلف: ${author}\nالنوع: ${type}`);
+            
+            // إعادة تعيين النموذج
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+
